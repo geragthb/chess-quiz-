@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Админка</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main class="container">
+    <h1>Админка ведущего</h1>
+
+    <section id="login-block" class="card">
+      <label>Пароль</label>
+      <input type="password" id="admin-password">
+      <button class="btn primary" id="login-btn">Войти</button>
+      <p class="error hidden" id="login-error">Неверный пароль</p>
+    </section>
+
+    <section id="admin-panel" class="hidden">
+      <div class="tabs">
+        <button class="btn tab active" data-tab="teams">Команды</button>
+        <button class="btn tab" data-tab="questions">Вопросы</button>
+      </div>
+
+      <div id="tab-teams">
+        <h2>Прогресс команд</h2>
+        <table class="leaderboard" id="teams-table">
+          <thead><tr><th>Команда</th><th>Очки</th><th></th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <pre id="progress-view" class="progress-view"></pre>
+      </div>
+
+      <div id="tab-questions" class="hidden">
+        <h2>Редактор вопросов</h2>
+        <p class="hint">Меняй стоимость, текст, ответ и ключевые слова. Сохранение перезапишет questions.js.</p>
+        <div id="questions-editor"></div>
+        <button class="btn primary" id="save-questions">Сохранить вопросы</button>
+      </div>
+    </section>
+  </main>
+  <script src="/static/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Шахматная своя игра</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main class="container center">
+    <h1>♟ Шахматная своя игра</h1>
+    <p class="subtitle">5 тем × 5 вопросов. Отвечай, набирай очки, попадай в рейтинг.</p>
+
+    <form method="post" action="/start" class="card">
+      <label for="team_name">Название команды</label>
+      <input type="text" id="team_name" name="team_name" required maxlength="40"
+             placeholder="Например, «Гамбит»">
+      <button type="submit" class="btn primary">Начать игру</button>
+    </form>
+
+    <a href="/leaderboard" class="btn ghost">Общий рейтинг</a>
+  </main>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Игра — {{ team.name }}</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <span>Команда: <strong>{{ team.name }}</strong></span>
+    <span>Очки: <strong id="score">0</strong></span>
+  </header>
+
+  <main class="container">
+    <h2>Выбери вопрос</h2>
+    <div class="board" id="board"></div>
+
+    <section class="modal hidden" id="modal">
+      <div class="modal-card">
+        <p class="cost" id="modal-cost"></p>
+        <p class="question" id="modal-question"></p>
+        <input type="text" id="answer-input" placeholder="Твой ответ">
+        <div class="modal-actions">
+          <button class="btn primary" id="submit-answer">Ответить</button>
+          <button class="btn ghost hidden" id="close-modal">Дальше</button>
+        </div>
+        <p class="feedback hidden" id="feedback"></p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    window.TEAM_ID = {{ team.id }};
+    window.DATA = {{ data | tojson }};
+  </script>
+  <script src="/static/app.js"></script>
+</body>
+</html>
